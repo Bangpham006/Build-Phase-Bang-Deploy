@@ -3,6 +3,8 @@ import {
   GitCompare,
   Layers,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Scan,
   Sun,
   Table2,
@@ -18,13 +20,19 @@ export function AppSidebar({
   summary,
   darkMode,
   onToggleDark,
+  collapsed,
+  onToggleCollapse,
 }: {
   activeView: AppView;
   onSelectView: (v: AppView) => void;
   summary: WorkspaceSummary | null;
   darkMode: boolean;
   onToggleDark: () => void;
+  collapsed: boolean;
+  onToggleCollapse: () => void;
 }) {
+  const detectorCount = summary?.detectors_catalog.length ?? 7;
+
   const navItems: { id: AppView; label: string; icon: typeof Scan; badge?: string | number }[] = [
     {
       id: "editor",
@@ -40,9 +48,9 @@ export function AppSidebar({
     },
     {
       id: "analytics",
-      label: "12-Detector & ROI",
+      label: "Detector & ROI",
       icon: BarChart3,
-      badge: "12",
+      badge: detectorCount,
     },
     {
       id: "diff",
@@ -57,41 +65,53 @@ export function AppSidebar({
   ];
 
   return (
-    <aside className="w-full lg:w-60 flex-shrink-0 border-b lg:border-b-0 lg:border-r border-border bg-card flex flex-col justify-between">
-      <div>
-        <div className="h-14 px-4 flex items-center justify-between border-b border-border">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
-              <Layers className="w-4 h-4" strokeWidth={2} />
-            </div>
-            <div>
-              <div className="font-semibold text-[13px] tracking-tight leading-tight">
-                SpotlightQC
-              </div>
-              <div className="text-xs text-muted-foreground leading-tight font-mono">
-                M13 Workbench v2.0
-              </div>
-            </div>
-          </div>
-
+    <aside
+      className={`flex-shrink-0 border-b lg:border-b-0 lg:border-r border-border/80 bg-[#0d1118] text-slate-200 flex lg:flex-col justify-between transition-all duration-200 ${
+        collapsed ? "w-full lg:w-14" : "w-full lg:w-56"
+      }`}
+    >
+      <div className="flex lg:flex-col items-center lg:items-stretch w-full">
+        {/* Logo + Collapse Toggle */}
+        <div
+          className={`h-12 px-2.5 flex items-center border-b border-border/80 ${
+            collapsed ? "justify-center" : "justify-between"
+          }`}
+        >
           <button
             type="button"
-            onClick={onToggleDark}
-            title="Toggle Zinc Light / Dark theme"
-            className="w-8 h-8 rounded-md border border-border bg-background hover:bg-accent flex items-center justify-center text-foreground"
+            onClick={onToggleCollapse}
+            title={collapsed ? "Mở rộng thanh điều hướng" : "Thu gọn thanh điều hướng"}
+            className="flex items-center gap-2.5 min-w-0"
           >
-            {darkMode ? (
-              <Sun className="w-4 h-4" strokeWidth={1.75} />
-            ) : (
-              <Moon className="w-4 h-4" strokeWidth={1.75} />
+            <div className="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center flex-shrink-0">
+              <Layers className="w-4 h-4" strokeWidth={2} />
+            </div>
+            {!collapsed && (
+              <div className="text-left truncate">
+                <div className="font-semibold text-[13px] tracking-tight leading-tight text-white">
+                  SpotlightQC
+                </div>
+                <div className="text-[10px] text-slate-400 leading-tight font-mono">
+                  {detectorCount}-Detector QA
+                </div>
+              </div>
             )}
           </button>
+
+          {!collapsed && (
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              title="Thu gọn sidebar"
+              className="hidden lg:flex w-7 h-7 rounded-md hover:bg-white/10 items-center justify-center text-slate-400 hover:text-white"
+            >
+              <PanelLeftClose className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
-        <nav className="p-2.5 flex lg:flex-col gap-1 overflow-x-auto">
-          <div className="hidden lg:block px-2.5 py-1.5 text-xs font-medium text-muted-foreground">
-            Quality Assurance
-          </div>
+        {/* Navigation Items */}
+        <nav className="p-2 flex lg:flex-col gap-1.5 overflow-x-auto w-full">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeView === item.id;
@@ -99,19 +119,22 @@ export function AppSidebar({
               <button
                 key={item.id}
                 type="button"
+                title={item.label}
                 onClick={() => onSelectView(item.id)}
-                className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap lg:w-full ${
+                className={`flex items-center ${
+                  collapsed ? "justify-center px-2 py-2" : "justify-between px-2.5 py-2"
+                } rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
                   active
-                    ? "bg-muted text-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-accent/60"
+                    ? "bg-indigo-500/25 text-indigo-200 border border-indigo-400/40"
+                    : "text-slate-400 hover:text-slate-100 hover:bg-white/5 border border-transparent"
                 }`}
               >
-                <span className="flex items-center gap-2.5">
+                <span className="flex items-center gap-2.5 min-w-0">
                   <Icon className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} />
-                  <span>{item.label}</span>
+                  {!collapsed && <span className="truncate">{item.label}</span>}
                 </span>
-                {item.badge !== undefined && (
-                  <span className="px-1.5 py-0.5 rounded bg-background border border-border font-mono text-[11px] tabular-nums">
+                {!collapsed && item.badge !== undefined && (
+                  <span className="px-1.5 py-0.5 rounded bg-black/40 border border-white/10 font-mono text-[10px] tabular-nums text-slate-300">
                     {item.badge}
                   </span>
                 )}
@@ -121,28 +144,30 @@ export function AppSidebar({
         </nav>
       </div>
 
-      {summary && (
-        <div className="hidden lg:block p-3.5 border-t border-border space-y-2 text-xs">
-          <div className="flex items-center justify-between text-muted-foreground">
-            <span>Edited Frames</span>
-            <span className="font-mono font-semibold text-foreground tabular-nums">
-              {summary.progress.edited_frames_count}
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-muted-foreground">
-            <span>AL Feedback</span>
-            <span className="font-mono font-semibold text-foreground tabular-nums">
-              {summary.progress.decisions_count} ({summary.progress.active_learning.elapsed_ms.toFixed(0)}ms)
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-muted-foreground">
-            <span>Auto-Stop Rank</span>
-            <span className="font-mono text-foreground tabular-nums">
-              #{summary.slice.stop_summary.recommended_stop_rank} ({summary.slice.stop_summary.recommended_stop_pct}%)
-            </span>
-          </div>
-        </div>
-      )}
+      {/* Bottom Controls: Expand + Dark/Light */}
+      <div className="hidden lg:flex flex-col gap-1.5 p-2 border-t border-border/80">
+        {collapsed && (
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            title="Mở rộng sidebar"
+            className="w-full h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white"
+          >
+            <PanelLeftOpen className="w-4 h-4" />
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onToggleDark}
+          title="Đổi giao diện Sáng / Tối"
+          className={`w-full h-8 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 flex items-center ${
+            collapsed ? "justify-center" : "justify-between px-2.5"
+          } text-xs text-slate-300`}
+        >
+          {!collapsed && <span>{darkMode ? "Dark Mode" : "Light Mode"}</span>}
+          {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+        </button>
+      </div>
     </aside>
   );
 }

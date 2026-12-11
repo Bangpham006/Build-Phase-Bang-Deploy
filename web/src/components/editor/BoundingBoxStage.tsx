@@ -97,12 +97,77 @@ export function BoundingBoxStage({
   const imgW = frame.width || 1280;
   const imgH = frame.height || 720;
   const [viewBox, setViewBox] = useState({ vx: 0, vy: 0, vw: imgW, vh: imgH });
+  const viewBoxRef = useRef(viewBox);
+  viewBoxRef.current = viewBox;
+  const manualZoomRef = useRef(false);
+  const animRef = useRef<number | null>(null);
+
+  const animateViewBox = (target: { vx: number; vy: number; vw: number; vh: number }) => {
+    if (animRef.current !== null) cancelAnimationFrame(animRef.current);
+    const start = { ...viewBoxRef.current };
+    const t0 = performance.now();
+    const dur = 180;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      setViewBox({
+        vx: start.vx + (target.vx - start.vx) * ease,
+        vy: start.vy + (target.vy - start.vy) * ease,
+        vw: start.vw + (target.vw - start.vw) * ease,
+        vh: start.vh + (target.vh - start.vh) * ease,
+      });
+      if (t < 1) {
+        animRef.current = requestAnimationFrame(step);
+      } else {
+        animRef.current = null;
+      }
+    };
+    animRef.current = requestAnimationFrame(step);
+  };
 
   useEffect(() => {
+    if (animRef.current !== null) cancelAnimationFrame(animRef.current);
+    manualZoomRef.current = false;
     setViewBox({ vx: 0, vy: 0, vw: frame.width || 1280, vh: frame.height || 720 });
     setUndoStack([]);
     setToolMode("select");
   }, [frame.image_id, frame.width, frame.height]);
+
+  // Smooth auto-zoom onto hovered defect card; lock zoom if user clicked to select a box!
+  useEffect(() => {
+    if (hoveredReasonIdx === null) {
+      if (!manualZoomRef.current && selectedBoxId === null) {
+        const timer = window.setTimeout(() => {
+          animateViewBox({ vx: 0, vy: 0, vw: imgW, vh: imgH });
+        }, 90);
+        return () => window.clearTimeout(timer);
+      }
+      return;
+    }
+    const r = frame.reasons.find((x) => x.index === hoveredReasonIdx);
+    if (!r) return;
+    let tb: number[] | null = r.bbox_hint ? [...r.bbox_hint] : null;
+    if (!tb && r.annotation_id !== null) {
+      const found = draftBoxes.find((b) => b.ann_id === r.annotation_id);
+      if (found) tb = [...found.bbox];
+    }
+    if (!tb) return;
+
+    const [bx1, by1, bx2, by2] = tb;
+    const bw = Math.max(12, bx2 - bx1);
+    const bh = Math.max(12, by2 - by1);
+    const cx = (bx1 + bx2) / 2;
+    const cy = (by1 + by2) / 2;
+    const aspect = imgW / Math.max(1, imgH);
+    const pad = Math.max(60, bw * 1.1, bh * 1.1);
+    let targetVw = Math.max(240, bw + pad * 2, (bh + pad * 2) * aspect);
+    targetVw = Math.min(imgW, targetVw);
+    const targetVh = targetVw / aspect;
+    const vx = Math.max(0, Math.min(imgW - targetVw, cx - targetVw / 2));
+    const vy = Math.max(0, Math.min(imgH - targetVh, cy - targetVh / 2));
+    manualZoomRef.current = false;
+    animateViewBox({ vx, vy, vw: targetVw, vh: targetVh });
+  }, [hoveredReasonIdx, selectedBoxId, imgW, imgH]);
 
   const zoom = imgW / Math.max(1, viewBox.vw);
 
@@ -178,6 +243,7 @@ export function BoundingBoxStage({
   };
 
   const zoomBy = (factor: number, centerImgX?: number, centerImgY?: number) => {
+    manualZoomRef.current = true;
     setViewBox((prev) => {
       const nextVw = Math.max(imgW / 5.5, Math.min(imgW, prev.vw / factor));
       const nextVh = (nextVw / imgW) * imgH;
@@ -360,128 +426,163 @@ export function BoundingBoxStage({
   const uScale = 1 / zoom;
 
   return (
-    <div className="rounded-lg border border-border bg-card flex flex-col overflow-hidden">
+    <div className="rounded-xl border border-white/10 bg-[#10141d] flex flex-col overflow-hidden">
       {/* Top Canvas Toolbar */}
-      <div className="px-3 py-2 border-b border-border bg-muted/30 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-3 py-2 border-b border-white/10 bg-[#141923] flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <ZincButton
-            size="xs"
-            variant={toolMode === "select" ? "primary" : "outline"}
+          <button
+            type="button"
             onClick={() => setToolMode("select")}
+            title="Select / Edit"
+            className={`h-7 px-2 rounded-md border text-xs flex items-center gap-1 transition ${
+              toolMode === "select"
+                ? "bg-indigo-500/25 border-indigo-400/50 text-indigo-200"
+                : "bg-[#0d1118] border-white/10 text-slate-300 hover:bg-white/5"
+            }`}
           >
             <MousePointer className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>Select / Edit</span>
-          </ZincButton>
+          </button>
 
-          <ZincButton
-            size="xs"
-            variant={toolMode === "draw" ? "primary" : "outline"}
+          <button
+            type="button"
             onClick={() => setToolMode("draw")}
+            className={`h-7 px-2.5 rounded-md border text-xs flex items-center gap-1.5 transition ${
+              toolMode === "draw"
+                ? "bg-indigo-500/25 border-indigo-400/50 text-indigo-200"
+                : "bg-[#0d1118] border-white/10 text-slate-300 hover:bg-white/5"
+            }`}
           >
             <PlusSquare className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>Draw [N]</span>
-          </ZincButton>
+            <span>Draw</span>
+            <kbd className="px-1 rounded bg-black/40 text-[10px] font-mono text-slate-400">N</kbd>
+          </button>
 
-          {toolMode === "draw" && (
-            <select
-              value={drawClass}
-              onChange={(e) => setDrawClass(e.target.value)}
-              className="h-7 px-2 rounded-md border border-border bg-background text-xs font-mono"
-            >
-              {availableClasses.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          )}
+          <select
+            value={drawClass}
+            onChange={(e) => setDrawClass(e.target.value)}
+            title="Class khi vẽ box mới"
+            className="h-7 px-2 rounded-md border border-white/10 bg-[#0d1118] text-xs font-mono text-slate-200 outline-none"
+          >
+            {availableClasses.map((c) => (
+              <option key={c} value={c} className="bg-[#141923]">
+                {c}
+              </option>
+            ))}
+          </select>
 
-          <ZincButton
-            size="xs"
-            variant="outline"
+          <div className="h-4 w-px bg-white/10 mx-0.5" />
+
+          <button
+            type="button"
             disabled={undoStack.length === 0}
             onClick={handleUndo}
             title="Undo [Ctrl+Z]"
+            className="h-7 px-2 rounded-md border border-white/10 bg-[#0d1118] text-slate-300 hover:bg-white/5 disabled:opacity-35 flex items-center"
           >
             <Undo2 className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>Undo</span>
-          </ZincButton>
+          </button>
 
-          <div className="h-4 w-px bg-border mx-0.5" />
-
-          <ZincButton size="xs" variant="ghost" onClick={() => zoomBy(1.25)} title="Zoom in">
-            <ZoomIn className="w-3.5 h-3.5" />
-          </ZincButton>
-          <span className="font-mono text-xs text-muted-foreground tabular-nums">
-            {zoom.toFixed(1)}x
-          </span>
-          <ZincButton size="xs" variant="ghost" onClick={() => zoomBy(0.8)} title="Zoom out">
-            <ZoomOut className="w-3.5 h-3.5" />
-          </ZincButton>
-          {zoom > 1.02 && (
-            <ZincButton
-              size="xs"
-              variant="ghost"
-              onClick={() => setViewBox({ vx: 0, vy: 0, vw: imgW, vh: imgH })}
-              title="Reset zoom"
-            >
-              <Maximize2 className="w-3.5 h-3.5" />
-            </ZincButton>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={showAllBoxes}
-              onChange={(e) => setShowAllBoxes(e.target.checked)}
-              className="accent-primary"
-            />
-            <span>All ({draftBoxes.length})</span>
-          </label>
-
-          <label
-            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer select-none"
-            title="Overlay 5-View Ensemble & SAHI predictions [M]"
+          <button
+            type="button"
+            onClick={() => setShowModelOverlay((v) => !v)}
+            title="Hiện/ẩn dự đoán model [M]"
+            className={`h-7 px-2.5 rounded-md border text-xs flex items-center gap-1.5 transition ${
+              showModelOverlay
+                ? "bg-indigo-500/20 border-indigo-400/50 text-indigo-200"
+                : "bg-[#0d1118] border-white/10 text-slate-300 hover:bg-white/5"
+            }`}
           >
-            <input
-              type="checkbox"
-              checked={showModelOverlay}
-              onChange={(e) => setShowModelOverlay(e.target.checked)}
-              className="accent-primary"
-            />
             <Eye className="w-3.5 h-3.5" />
-            <span>Ensemble [M]</span>
-          </label>
+            <span>Dự đoán [{frame.consensus_predictions?.length ?? 0}]</span>
+            <kbd className="px-1 rounded bg-black/40 text-[10px] font-mono text-slate-400">M</kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowAllBoxes((v) => !v)}
+            title="Hiện/ẩn toàn bộ box người gán"
+            className={`h-7 px-2 rounded-md border text-xs font-mono transition ${
+              showAllBoxes
+                ? "bg-white/10 border-white/20 text-slate-200"
+                : "bg-[#0d1118] border-white/10 text-slate-400"
+            }`}
+          >
+            All ({draftBoxes.length})
+          </button>
 
           {frame.is_edited && (
-            <ZincButton size="xs" variant="outline" onClick={onResetOriginal} title="Restore original dataset labels">
+            <button
+              type="button"
+              onClick={onResetOriginal}
+              title="Khôi phục về nhãn gốc"
+              className="h-7 px-2.5 rounded-md border border-white/10 bg-[#0d1118] hover:bg-white/5 text-xs text-slate-300 flex items-center gap-1.5"
+            >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset</span>
-            </ZincButton>
+              <span>Về nhãn gốc</span>
+            </button>
           )}
-
-          <ZincButton
-            size="xs"
-            variant="primary"
-            disabled={isSaving}
-            onClick={onSaveAndRescore}
-          >
-            <Check className="w-3.5 h-3.5" strokeWidth={2} />
-            <span>{isSaving ? "Scoring..." : isDirty ? "Save & Re-Score*" : "Re-Score"}</span>
-          </ZincButton>
         </div>
+
+        <button
+          type="button"
+          disabled={isSaving}
+          onClick={onSaveAndRescore}
+          className="h-7 px-3 rounded-md bg-indigo-500 hover:bg-indigo-400 disabled:opacity-50 text-white text-xs font-medium flex items-center gap-1.5 shadow-sm transition"
+        >
+          <Check className="w-3.5 h-3.5" strokeWidth={2.25} />
+          <span>{isSaving ? "Đang lưu..." : isDirty ? "Save & Rescore*" : "Save & Rescore"}</span>
+          <kbd className="px-1 rounded bg-black/25 text-[10px] font-mono">^S</kbd>
+        </button>
       </div>
 
-      {/* Native 1280x720 HD Interactive SVG Viewport */}
-      <div className="relative bg-[#09090b] select-none overflow-hidden flex items-center justify-center">
+      {/* Native HD Interactive SVG Viewport */}
+      <div className="relative bg-[#070a10] select-none overflow-hidden flex items-center justify-center">
+        <div className="pointer-events-none absolute top-2.5 left-3 z-10 px-2 py-0.5 rounded bg-black/55 backdrop-blur-sm text-[11px] text-slate-300/90">
+          Lăn chuột để zoom · Space + kéo để di chuyển
+        </div>
+
+        {/* Floating Bottom-Right Zoom Pill */}
+        <div className="absolute bottom-2.5 right-3 z-10 flex items-center gap-1 px-2 py-1 rounded-lg border border-white/15 bg-[#141923]/90 backdrop-blur-sm text-xs text-slate-200 shadow-lg">
+          <button
+            type="button"
+            onClick={() => zoomBy(0.8)}
+            title="Thu nhỏ"
+            className="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center"
+          >
+            <ZoomOut className="w-3.5 h-3.5" />
+          </button>
+          <span className="font-mono text-[11px] tabular-nums w-10 text-center">
+            {Math.round(zoom * 100)}%
+          </span>
+          <button
+            type="button"
+            onClick={() => zoomBy(1.25)}
+            title="Phóng to"
+            className="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center"
+          >
+            <ZoomIn className="w-3.5 h-3.5" />
+          </button>
+          {zoom > 1.02 && (
+            <button
+              type="button"
+              onClick={() => {
+                manualZoomRef.current = false;
+                setViewBox({ vx: 0, vy: 0, vw: imgW, vh: imgH });
+              }}
+              title="Reset zoom"
+              className="w-6 h-6 rounded hover:bg-white/10 flex items-center justify-center text-indigo-300"
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+
         <svg
           ref={svgRef}
           viewBox={`${viewBox.vx} ${viewBox.vy} ${viewBox.vw} ${viewBox.vh}`}
           onWheel={onWheel}
           onMouseDown={onMouseDown}
-          className={`w-full h-auto block max-h-[540px] ${
+          className={`w-full h-auto block max-h-[62vh] min-h-[420px] ${
             spacePressed ? "cursor-grab" : toolMode === "draw" ? "cursor-crosshair" : "cursor-default"
           }`}
         >
@@ -534,18 +635,23 @@ export function BoundingBoxStage({
             const [x1, y1, x2, y2] = ann.bbox;
             const w = Math.max(3, x2 - x1);
             const h = Math.max(3, y2 - y1);
-            const col = isSuspect ? "#ef4444" : CLASS_HEX[ann.category] || "#38bdf8";
-            const sw = (isSelected || isHovered ? 3.4 : isSuspect ? 2.6 : 1.8) * uScale;
-            const fill = isSelected
-              ? "rgba(56,189,248,0.18)"
-              : isHovered
-              ? "rgba(239,68,68,0.22)"
+            const col = isHovered
+              ? "#fde047"
               : isSuspect
-              ? "rgba(239,68,68,0.10)"
+              ? "#ff453a"
+              : CLASS_HEX[ann.category] || "#38bdf8";
+            const sw = (isHovered ? 4.0 : isSelected ? 3.4 : isSuspect ? 2.9 : 1.2) * uScale;
+            const fill = isHovered
+              ? "rgba(250,204,21,0.26)"
+              : isSelected
+              ? "rgba(56,189,248,0.18)"
+              : isSuspect
+              ? "rgba(255,69,58,0.20)"
               : "rgba(0,0,0,0.01)";
-            const tag = `#${ann.ann_id} ${ann.category}${ann.occluded ? " [occ]" : ""}`;
+            const boxOpacity = isSuspect || isSelected || isHovered ? 1 : 0.42;
+            const tag = `${isSuspect ? "! " : ""}#${ann.ann_id} ${ann.category}${ann.occluded ? " [occ]" : ""}`;
             const tagH = 18 * uScale;
-            const tagW = Math.min(250 * uScale, (tag.length * 7.4 + 10) * uScale);
+            const tagW = Math.min(260 * uScale, (tag.length * 7.4 + 12) * uScale);
             const tagY = y1 > tagH + 2 ? y1 - tagH : y1;
 
             return (
@@ -553,6 +659,14 @@ export function BoundingBoxStage({
                 key={ann.ann_id}
                 data-box-id={ann.ann_id}
                 className="cursor-move"
+                opacity={boxOpacity}
+                style={
+                  isHovered
+                    ? { filter: "drop-shadow(0 0 8px rgba(250,204,21,0.95))" }
+                    : isSuspect
+                    ? { filter: "drop-shadow(0 0 5px rgba(255,69,58,0.85))" }
+                    : undefined
+                }
               >
                 <rect
                   x={x1}
@@ -596,15 +710,20 @@ export function BoundingBoxStage({
                   key={`hint-${r.index}`}
                   data-hint-ridx={r.index}
                   className="cursor-pointer"
+                  style={{
+                    filter: isHov
+                      ? "drop-shadow(0 0 9px rgba(250,204,21,1))"
+                      : "drop-shadow(0 0 5px rgba(250,204,21,0.85))",
+                  }}
                 >
                   <rect
                     x={x1}
                     y={y1}
                     width={Math.max(6, x2 - x1)}
                     height={Math.max(6, y2 - y1)}
-                    fill={isHov ? "rgba(250,204,21,0.28)" : "rgba(250,204,21,0.14)"}
+                    fill={isHov ? "rgba(250,204,21,0.34)" : "rgba(250,204,21,0.22)"}
                     stroke="#facc15"
-                    strokeWidth={(isHov ? 3.5 : 2.6) * uScale}
+                    strokeWidth={(isHov ? 4.0 : 2.9) * uScale}
                     strokeDasharray={`${7 * uScale} ${4 * uScale}`}
                     className="suspect-dash"
                   />

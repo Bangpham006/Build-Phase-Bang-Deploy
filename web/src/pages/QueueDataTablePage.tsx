@@ -70,7 +70,7 @@ export function QueueDataTablePage({
         cell: (info) => <span className="font-mono tabular-nums">{info.getValue()}</span>,
       }),
       colHelper.accessor("issue_types", {
-        header: "Triggered Detectors (12-Engine)",
+        header: "Triggered Detectors",
         enableSorting: false,
         cell: (info) => {
           const codes = info.getValue();

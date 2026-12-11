@@ -62,12 +62,18 @@ export function DefectActionPanel({
 
       {/* Pinpointed Defect Findings List */}
       <div className="p-2.5 space-y-2 overflow-y-auto flex-1 max-h-[420px]">
+        {frame.reasons.length > 0 && (
+          <div className="text-[10px] text-amber-400/90 font-mono px-1 flex items-center justify-between">
+            <span>{frame.reasons.length} lỗi được phát hiện</span>
+            <span>Di chuột để zoom ảnh</span>
+          </div>
+        )}
         {frame.reasons.length === 0 ? (
           <div className="p-5 rounded-md border border-dashed border-border text-center space-y-1.5">
             <ShieldCheck className="w-6 h-6 mx-auto text-emerald-500" strokeWidth={1.75} />
             <div className="font-semibold text-xs">Zero Defect Signals Remaining</div>
             <div className="text-xs text-muted-foreground">
-              All 12 defect detectors passed on this frame.
+              All active defect detectors passed on this frame.
             </div>
           </div>
         ) : (
@@ -79,7 +85,7 @@ export function DefectActionPanel({
               onClick={() => {
                 if (r.annotation_id !== null) onSelectBoxId(r.annotation_id);
               }}
-              className="p-2.5 rounded-md border border-border bg-background hover:border-foreground/30 transition-colors space-y-2 cursor-pointer"
+              className="p-2.5 rounded-md border border-border bg-background hover:border-amber-400/80 hover:bg-amber-500/10 transition-colors space-y-2 cursor-pointer"
             >
               <div className="flex items-center justify-between gap-1.5">
                 <span className="font-mono font-semibold text-xs">{r.issue_type}</span>

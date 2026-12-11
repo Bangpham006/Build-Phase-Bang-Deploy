@@ -93,36 +93,6 @@ ALL_12_DETECTOR_SPECS: list[dict[str, str]] = [
         "family": "Frame Border Rule",
         "fix_summary": "1-Click Toggle truncated = true",
     },
-    {
-        "code": "TINY_OR_INVALID_BOX",
-        "label": "Degenerate / Tiny Box",
-        "family": "Micro-Box Geometry Filter",
-        "fix_summary": "1-Click Prune degenerate <4px box",
-    },
-    {
-        "code": "PERSPECTIVE_OUTLIER",
-        "label": "Perspective / Aspect Outlier",
-        "family": "Scene Z-Score Geometry",
-        "fix_summary": "Resize aspect-ratio outlier or Snap Box",
-    },
-    {
-        "code": "RUSHED_ANNOTATION",
-        "label": "Rushed Annotation Speed",
-        "family": "Annotator Stopwatch Telemetry",
-        "fix_summary": "Visual full-frame sign-off verification",
-    },
-    {
-        "code": "ACCIDENTAL_DELETION",
-        "label": "Accidental Pre-Label Deletion",
-        "family": "Pre-Label vs Human Diff",
-        "fix_summary": "1-Click Restore deleted pre-label box",
-    },
-    {
-        "code": "RUBBER_STAMP_SUBMISSION",
-        "label": "Rubber-Stamp Zero-Edit Submit",
-        "family": "Pre-Label Zero-Edit Telemetry",
-        "fix_summary": "Full-frame review & verification sign-off",
-    },
 ]
 
 DETECTOR_CODES_SET: set[str] = {d["code"] for d in ALL_12_DETECTOR_SPECS}
@@ -251,12 +221,17 @@ class DatasetBundle:
                 for k, v in row.items():
                     if k in self.feature_df.columns:
                         self.feature_df.at[idx, k] = v
-        if self.ground_truths and len(self.ground_truths) == len(self.frames) and not self.ranker.is_fitted:
-            self.ranker.fit(self.feature_df, self.ground_truths)
-
-        self.base_probs, self.uncertainties = self.ranker.predict_scores_with_uncertainty(
-            self.feature_df
-        )
+        if self.ground_truths and len(self.ground_truths) == len(self.frames) and len(self.frames) >= 40:
+            self.base_probs = self.ranker.fit_predict_oof(
+                self.feature_df, self.ground_truths, n_splits=5
+            )
+            _, self.uncertainties = self.ranker.predict_scores_with_uncertainty(self.feature_df)
+        else:
+            if self.ground_truths and len(self.ground_truths) == len(self.frames) and not self.ranker.is_fitted:
+                self.ranker.fit(self.feature_df, self.ground_truths)
+            self.base_probs, self.uncertainties = self.ranker.predict_scores_with_uncertainty(
+                self.feature_df
+            )
         for iid in self.edited_frames:
             idx = self.frame_idx_by_id.get(iid)
             if idx is not None and len(self.reasons_by_id.get(iid, [])) == 0:
@@ -322,6 +297,7 @@ class DatasetBundle:
             row["tel_is_rushed"] = 0.0
             row["tel_speed_ratio"] = max(1.0, float(row.get("tel_speed_ratio", 1.0)))
 
+        reasons = [r for r in reasons if r.issue_type in DETECTOR_CODES_SET]
         reasons = _dedupe_suspect_regions(reasons)
         row["total_suspect_regions"] = float(len(reasons))
         return row, reasons
@@ -864,49 +840,63 @@ class SpotlightQCWorkspaceManager:
         return SpotlightQCMetaRanker()
 
     def _register_builtin_datasets(self) -> None:
-        data_dir = PROJECT_ROOT / "data"
+        exports_root = PROJECT_ROOT.parent / "Build-Phase" / "exports"
 
-        # 1. Vinh's 2,000-frame 6-class 5-member CVAT team dataset + 92,825-box YOLO26m-DA & RT-DETR-l ensemble
-        team_json = data_dir / "annotations_team_6class_2k.json"
-        vinh_pq = data_dir / "vinh_da_ensemble_predictions.parquet"
-        if team_json.exists() and vinh_pq.exists():
-            self.dataset_specs["vinh_team_6class_2k"] = {
-                "label": "BDD100K 6-Class Team CVAT (2,000 HD) + YOLO26m-DA & RT-DETR-l",
-                "description": "2.000 ảnh 1280x720 gán thật bởi 5 thành viên (Bằng, Vinh, Châu, Thái, Giang) + 92.825 dự đoán 5-View Ensemble.",
-                "json_path": team_json,
-                "images_dir": data_dir / "team_6class_2k",
-                "parquet_path": vinh_pq,
-                "gt_path": None,
+        # 1. Real 1k Balanced (Cleaned GT + 3-Arch WBF)
+        bal_dir = exports_root / "sample_task_1000_20err_balanced"
+        bal_json = bal_dir / "annotations_balanced_1000_gt_cleaned.json"
+        if not bal_json.exists():
+            bal_json = bal_dir / "annotations_balanced_1000.json"
+        bal_pq = bal_dir / "predictions_3arch_cccl_wbf_balanced_1000.parquet"
+        if not bal_pq.exists():
+            bal_pq = bal_dir / "predictions_balanced_1000.parquet"
+        if bal_json.exists() and bal_pq.exists():
+            self.dataset_specs["sample_1k_balanced_cleaned"] = {
+                "label": "1k Balanced (Cleaned GT • 800 sạch + 200 lỗi • 3-Arch WBF)",
+                "description": "1.000 ảnh BDD100K 6-class (800 sạch đã rà + 200 lỗi cân bằng) chạy 3-Arch WBF (YOLO26m-BDD-FT + YOLO11m-P2 + RT-DETR).",
+                "json_path": bal_json,
+                "images_dir": bal_dir / "images",
+                "parquet_path": bal_pq,
+                "gt_path": bal_dir / "ground_truth_balanced_1000.json",
                 "clean_ref_json": None,
             }
 
-        # 2. 2,000-frame Val Benchmark Audit dataset with Ground-Truth Errors
-        eval_json = (
-            data_dir / "annotations_noisy_eval.json"
-            if (data_dir / "annotations_noisy_eval.json").exists()
-            else data_dir / "annotations_clean.json"
-        )
-        bang_pq = (
-            data_dir / "bang_single_yolo26m_predictions.parquet"
-            if (data_dir / "bang_single_yolo26m_predictions.parquet").exists()
-            else data_dir / "model_predictions.parquet"
-        )
-        gt_json = data_dir / "ground_truth_errors.json"
-        if eval_json.exists() and bang_pq.exists():
-            self.dataset_specs["eval_2k_benchmark"] = {
-                "label": "BDD100K Val 2k Benchmark Audit (Ground-Truth Recall@K)",
-                "description": "2.000 ảnh BDD100K Val chuẩn đối chứng định lượng Recall@K, Lift & 12 Bộ Bắt Lỗi.",
-                "json_path": eval_json,
-                "images_dir": data_dir / "images_subset_2k",
-                "parquet_path": bang_pq,
-                "gt_path": gt_json if gt_json.exists() else None,
-                "clean_ref_json": (data_dir / "annotations_clean.json")
-                if (data_dir / "annotations_clean.json").exists()
-                else None,
+        # 2. Real 1k Goc (Cleaned GT + 3-Arch WBF)
+        goc_dir = exports_root / "sample_task_1000_20err"
+        goc_json = goc_dir / "annotations_sample_1000_gt_cleaned.json"
+        if not goc_json.exists():
+            goc_json = goc_dir / "annotations_sample_1000.json"
+        goc_pq = goc_dir / "predictions_3arch_cccl_wbf_1000.parquet"
+        if not goc_pq.exists():
+            goc_pq = goc_dir / "predictions_sample_1000.parquet"
+        if goc_json.exists() and goc_pq.exists():
+            self.dataset_specs["sample_1k_goc_cleaned"] = {
+                "label": "1k Gốc (Cleaned GT • 800 sạch + 200 lỗi • 3-Arch WBF)",
+                "description": "1.000 ảnh BDD100K gốc (đã bổ sung 46 box thiếu từ CVAT Job #38) + 3-Arch WBF.",
+                "json_path": goc_json,
+                "images_dir": goc_dir / "images",
+                "parquet_path": goc_pq,
+                "gt_path": goc_dir / "ground_truth_sample_1000.json",
+                "clean_ref_json": None,
             }
 
-        if "vinh_team_6class_2k" in self.dataset_specs:
-            self.switch_dataset("vinh_team_6class_2k")
+        # 3. Fast 100-image sample task
+        sample_dir = exports_root / "sample_task_100_20err"
+        if (sample_dir / "annotations_sample_100.json").exists():
+            self.dataset_specs["sample_task_100_20err"] = {
+                "label": "Task mẫu 100 ảnh (80 sạch + 20 lỗi • 6-Class)",
+                "description": "100 ảnh BDD100K 6-class (80 ảnh sạch + 20 ảnh lỗi có đáp án GT).",
+                "json_path": sample_dir / "annotations_sample_100.json",
+                "images_dir": sample_dir / "images",
+                "parquet_path": sample_dir / "predictions_sample_100.parquet",
+                "gt_path": sample_dir / "ground_truth_sample_100.json",
+                "clean_ref_json": None,
+            }
+
+        if "sample_1k_balanced_cleaned" in self.dataset_specs:
+            self.switch_dataset("sample_1k_balanced_cleaned")
+        elif "sample_task_100_20err" in self.dataset_specs:
+            self.switch_dataset("sample_task_100_20err")
         elif self.dataset_specs:
             self.switch_dataset(next(iter(self.dataset_specs.keys())))
 
@@ -933,7 +923,7 @@ class SpotlightQCWorkspaceManager:
                     self.ranker.fit(ev_df, ev_gts)
                     self.ranker.save(PROJECT_ROOT / "outputs" / "ranker_model.joblib")
 
-        # Build Pre-label reference snapshot for Pre-label vs Submitted Diff (#11 & #12)
+        # Build Pre-label reference snapshot only when an explicit clean_ref_json is supplied
         prelabel_by_id: dict[str, list[ModelPrediction]] = {}
         clean_ref = spec.get("clean_ref_json")
         if clean_ref and Path(clean_ref).exists() and Path(clean_ref) != Path(spec["json_path"]):
@@ -949,22 +939,6 @@ class SpotlightQCWorkspaceManager:
                     )
                     for a in cf.annotations
                 ]
-        else:
-            for f in frames:
-                c_preds = _consolidate_predictions(f.predictions) if f.predictions else []
-                strong = [
-                    ModelPrediction(
-                        pred_id=p_i,
-                        category=p.category,
-                        bbox=list(p.bbox),
-                        confidence=p.confidence,
-                        source="full",
-                    )
-                    for p_i, p in enumerate(c_preds, start=1)
-                    if p.confidence >= 0.80 and float(p.votes) >= 4.0
-                ]
-                if strong:
-                    prelabel_by_id[f.image_id] = strong
 
         return DatasetBundle(
             dataset_id=dataset_id,
@@ -1003,7 +977,7 @@ class SpotlightQCWorkspaceManager:
                     "description": spec["description"],
                     "is_active": did == self.active_dataset_id,
                     "is_loaded": loaded is not None,
-                    "total_frames": len(loaded.frames) if loaded else 2000,
+                    "total_frames": len(loaded.frames) if loaded else 1000,
                     "edited_count": len(loaded.edited_frames) if loaded else 0,
                 }
             )

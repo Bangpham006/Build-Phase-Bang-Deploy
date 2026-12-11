@@ -237,7 +237,7 @@ export function DetectorAnalyticsPage({
         <div className="px-4 py-3 border-b border-border bg-muted/30 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="font-semibold text-[13px]">
-              All 12 Defect Detectors — Live Coverage &amp; Capture Matrix
+              All {summary.detectors_catalog.length} Defect Detectors — Live Coverage &amp; Capture Matrix
             </div>
             <div className="text-xs text-muted-foreground">
               Click any detector row to filter the Triage Queue &amp; Interactive Box Editor by that exact error type.

@@ -30,7 +30,7 @@ export function CvatSyncUploadPage({
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
-    setUploadMsg(`Ingesting & scoring '${file.name}' across all 12 defect detectors...`);
+    setUploadMsg(`Ingesting & scoring '${file.name}' across active defect detectors...`);
     try {
       const res = await qcApi.uploadBatch(file);
       setUploadMsg(`Loaded ${res.total_frames} frames from ${file.name}.`);
@@ -126,7 +126,7 @@ export function CvatSyncUploadPage({
               Upload Real Annotation Batch (CVAT XML / BDD100K JSON / YOLO ZIP)
             </div>
             <div className="text-xs text-muted-foreground">
-              Drop any real export from CVAT or team members to audit with all 12 defect detectors and edit in-app.
+              Drop any real export from CVAT or team members to audit with active defect detectors and edit in-app.
             </div>
           </div>
         </div>
