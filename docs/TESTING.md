@@ -79,6 +79,17 @@ Trong lần chạy toàn bộ `41` test trên Windows (`tests/`):
 | **Review Time Saved @ Top 20%** | **`88.26%`** | **`88.24%`** |
 | **% Ảnh cần duyệt để gom đủ 80% lỗi** | **`19.4%`** *(tiết kiệm `88.6%` thời gian)* | **`18.0%`** *(tiết kiệm `89.26%` thời gian)* |
 
+### 3.3. Kết quả Huấn luyện Mô hình Tham chiếu (Tập Train Riêng)
+Nhóm tự fine-tune và hiệu chuẩn mô hình trên tập Train riêng (`1.500` ảnh gốc + `349` ảnh tăng cường quang học Đêm/Mưa = `1.849` ảnh, tách biệt hoàn toàn với tập kiểm thử):
+
+| Thành phần Huấn luyện | Cấu hình | Kết quả Thực tế | Ý nghĩa trong Hệ thống |
+| :--- | :--- | :---: | :--- |
+| **`YOLO26m-DA`** (CNN) | `40 epochs`, `imgsz=768`, `AdamW` | **`66.8% mAP50`** · `37.9% mAP50-95` | Bắt sắc biên vật thể (`car: 75.5%`, `pedestrian: 70.4%`) |
+| **`RT-DETR-l`** (Transformer) | `25 epochs`, `imgsz=768` | **`69.0% mAP50`** · `39.1% mAP50-95` · `Recall 64.5%` | Giảm nhiễu bóng phản chiếu ban đêm/mưa |
+| **Temperature Scaling ($T_d$)** | Hiệu chuẩn theo 4 tiểu miền | **`ECE = 1.72%`** *(Ngày)* / **`4.88%`** *(Đêm)* | Chuẩn hóa xác suất trung thực cho bộ lọc CCCL |
+
+*(Chính vì model đơn lẻ chỉ đạt `66.8%–69.0% mAP50` và chưa thể thay thế hoàn toàn con người, việc kết hợp đa kiến trúc + 7 Detectors + Meta-Ranker mới giúp SpotlightQC nâng `Direct Recall` lên `95.0%–97.0%` và `Recall@20%` lên `81.0%–82.5%`.)*
+
 ### Lệnh tái lập kiểm thử
 ```bash
 # 1. Kiểm thử toàn bộ Backend & Webapp E2E
