@@ -86,8 +86,13 @@ def extract_single_frame_signals(
 
     f_mdl, r_mdl = evaluate_model_disagreement(frame, config)
     f_cccl, r_cccl = evaluate_cccl_frame(frame, config, class_thresholds=cccl_thresholds)
+    invalid_fg_ids = {
+        r.annotation_id
+        for r in (r_cccl + r_mdl)
+        if r.annotation_id is not None and r.issue_type in {"BOUNDARY_MISMATCH", "GHOST_BOX"}
+    }
     f_geo, r_geo = evaluate_geometry_and_attribute_rules(
-        frame, config, batch_stats=batch_geom_stats
+        frame, config, batch_stats=batch_geom_stats, invalid_occluder_ids=invalid_fg_ids
     )
     f_scn, r_scn = evaluate_scene_and_telemetry(frame, config, batch_median_sec_per_box=median_spb)
 

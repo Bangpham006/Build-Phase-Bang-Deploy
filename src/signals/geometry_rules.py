@@ -296,8 +296,10 @@ def evaluate_geometry_and_attribute_rules(
     frame: FrameRecord,
     config: dict[str, Any],
     batch_stats: BatchGeometryStats | None = None,
+    invalid_occluder_ids: set[int] | None = None,
 ) -> tuple[dict[str, float], list[SuspectRegion]]:
     """Check geometric, perspective, duplicate, occlusion, and truncation consistency."""
+    invalid_ids = invalid_occluder_ids or set()
     sig_cfg = config["signals"]
     guide_cfg = sig_cfg.get("geometry_guideline", {})
 
@@ -317,7 +319,7 @@ def evaluate_geometry_and_attribute_rules(
         check_trunc = batch_stats.has_truncated_attr
         fixed_ground = batch_stats.is_fixed_ground_camera
         elevated_classes = batch_stats.elevated_classes
-        edge_margin = max(2.0, float(guide_cfg.get("edge_truncation_margin_ratio", 0.003)) * min(fw, fh))
+        edge_margin = max(5.0, float(guide_cfg.get("edge_truncation_margin_ratio", 0.008)) * min(fw, fh))
         min_trunc_area = max(120.0, float(guide_cfg.get("min_truncation_area_ratio", 0.00027)) * img_area)
     else:
         check_occ = _parse_bool_or_auto(guide_cfg.get("check_occluded", True), True)
@@ -341,7 +343,7 @@ def evaluate_geometry_and_attribute_rules(
         area_a = max(box_area(ann_a.bbox), 1.0)
 
         # 1. Border truncation consistency (relative margin + schema-aware)
-        if check_trunc:
+        if check_trunc and ann_a.ann_id not in invalid_ids:
             touches_border = (
                 ann_a.bbox[0] <= edge_margin
                 or ann_a.bbox[1] <= edge_margin
@@ -497,9 +499,25 @@ def evaluate_geometry_and_attribute_rules(
 
             # Foreground occluder candidates for Mask Union (must overlap target)
             if check_occ and iou > 0.0 and iou < dup_thresh and (ann_a.category not in elevated_classes):
+                if ann_b.ann_id in invalid_ids:
+                    continue
                 # Rider/pedestrian straddling a bike is not occluded by that bike
                 if ann_a.category in {"rider", "pedestrian"} and ann_b.category in {"bicycle", "motorcycle"}:
                     continue
+                # Verify ann_b is not just an oversized loose BOUNDARY_MISMATCH box inflating over background boxes
+                if frame.predictions:
+                    best_pred = None
+                    best_piou = 0.0
+                    for p in frame.predictions:
+                        piou = compute_iou(ann_b.bbox, p.bbox)
+                        if piou > best_piou:
+                            best_piou = piou
+                            best_pred = p
+                    if best_pred is not None and box_area(ann_b.bbox) > 1.45 * max(box_area(best_pred.bbox), 1.0):
+                        # Only accept occlusion if the tight model prediction of ann_b also covers ann_a
+                        pred_cov = intersection_area(ann_a.bbox, best_pred.bbox) / area_a
+                        if pred_cov < 0.25:
+                            continue
                 if fixed_ground:
                     if ann_b.category in elevated_classes:
                         continue

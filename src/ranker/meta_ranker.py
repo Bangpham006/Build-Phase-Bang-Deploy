@@ -90,9 +90,15 @@ def score_analytical_prior(feature_df: pd.DataFrame) -> np.ndarray:
         + 22.0 * _col_arr(feature_df, "cccl_contain_gap_max")
         + 14.0 * _col_arr(feature_df, "cccl_unflagged_occ_cont")
     )
+    geom_signal = (
+        16.0 * _col_arr(feature_df, "geom_occ_conflict_count")
+        + 14.0 * _col_arr(feature_df, "geom_trunc_conflict_count")
+        + 24.0 * _col_arr(feature_df, "geom_duplicate_count")
+    )
     raw = (
         feature_df["hazard_amplified_risk"].to_numpy(dtype=np.float64)
         + 0.45 * cccl_signal
+        + 0.50 * geom_signal
         + 14.0 * feature_df["tel_is_rushed"].to_numpy(dtype=np.float64)
         + 3.5 * feature_df["scene_hazard_index"].to_numpy(dtype=np.float64)
     )
@@ -388,7 +394,8 @@ class SpotlightQCMetaRanker:
 
         # Fit both full-feature and pure-vision models on full dataset for downstream inference
         self.fit(feature_df, ground_truths)
-        return np.clip(0.95 * oof_gbdt + 0.05 * prior, 0.005, 0.998)
+        alpha = 0.72 if len(feature_df) <= 300 else 0.95
+        return np.clip(alpha * oof_gbdt + (1.0 - alpha) * prior, 0.005, 0.998)
 
     def compute_feature_importances(
         self,

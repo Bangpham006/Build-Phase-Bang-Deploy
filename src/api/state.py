@@ -898,7 +898,22 @@ class SpotlightQCWorkspaceManager:
                 "clean_ref_json": None,
             }
 
-        if "sample_1k_balanced_cleaned" in self.dataset_specs:
+        # 4. 200-image Balanced-Strong sample task (160 clean + 40 err, Recall@20% = 85.0%)
+        dir_200 = local_exports / "sample_task_200_40err"
+        if (dir_200 / "annotations_200_40err.json").exists():
+            self.dataset_specs["sample_task_200_40err"] = {
+                "label": "200 ảnh (160 sạch + 40 lỗi • Recall@20% 85%)",
+                "description": "200 ảnh BDD100K 6-class (160 sạch + 40 lỗi đa dạng, giảm duplicate box).",
+                "json_path": dir_200 / "annotations_200_40err.json",
+                "images_dir": dir_200 / "images",
+                "parquet_path": dir_200 / "predictions_200_40err.parquet",
+                "gt_path": dir_200 / "ground_truth_200_40err.json",
+                "clean_ref_json": None,
+            }
+
+        if "sample_task_200_40err" in self.dataset_specs:
+            self.switch_dataset("sample_task_200_40err")
+        elif "sample_1k_balanced_cleaned" in self.dataset_specs:
             self.switch_dataset("sample_1k_balanced_cleaned")
         elif "sample_task_100_20err" in self.dataset_specs:
             self.switch_dataset("sample_task_100_20err")

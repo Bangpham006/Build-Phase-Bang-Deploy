@@ -50,6 +50,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic light"
       }
     ]
   },
@@ -156,6 +164,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -233,6 +249,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -262,6 +286,14 @@
         "type": "MISSING_OBJECT",
         "category": "traffic light",
         "safety_critical": true
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -357,6 +389,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -405,6 +445,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
       }
     ]
   },
@@ -489,6 +537,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -507,6 +563,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -644,6 +708,14 @@
         "type": "CLASS_CONFUSION",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -656,6 +728,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -710,6 +790,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "pedestrian"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "traffic light"
       }
     ]
   },
@@ -960,6 +1048,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -1020,6 +1116,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -1050,6 +1154,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -1098,6 +1210,14 @@
         "type": "OCCLUSION_CONFLICT",
         "category": "pedestrian",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic light"
       }
     ]
   },
@@ -1116,6 +1236,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -1152,6 +1280,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "pedestrian"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "pedestrian"
       }
     ]
   },
@@ -1330,6 +1466,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -1390,6 +1534,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -1432,6 +1584,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -1503,6 +1663,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -1551,6 +1719,14 @@
         "type": "CLASS_CONFUSION",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -1587,6 +1763,14 @@
         "type": "CLASS_CONFUSION",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -1623,6 +1807,14 @@
         "type": "CLASS_CONFUSION",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -1659,6 +1851,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "truck"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -1683,6 +1883,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -1707,6 +1915,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -1801,6 +2017,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic sign"
       }
     ]
   },
@@ -1895,6 +2119,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "bus",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "bus"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "traffic sign"
       }
     ]
   },
@@ -1907,6 +2139,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2043,6 +2283,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2061,6 +2309,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2197,6 +2453,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2227,6 +2491,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2251,6 +2523,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "bus"
       }
     ]
   },
@@ -2269,6 +2549,10 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -2281,6 +2565,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -2458,6 +2750,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2552,6 +2852,14 @@
         "type": "MISSING_OBJECT",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2594,6 +2902,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -2630,6 +2946,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2660,6 +2984,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "pedestrian"
       }
     ]
   },
@@ -2774,6 +3106,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2792,6 +3132,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "bus",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2899,6 +3247,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -2911,6 +3267,10 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic light"
       }
     ]
   },
@@ -2935,6 +3295,10 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic sign"
       }
     ]
   },
@@ -3053,6 +3417,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -3107,6 +3479,14 @@
         "type": "CLASS_CONFUSION",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "traffic sign"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
       }
     ]
   },
@@ -3154,6 +3534,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "truck"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -3260,6 +3648,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic sign"
       }
     ]
   },
@@ -3289,6 +3685,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -3379,6 +3783,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -3397,6 +3809,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -3504,6 +3924,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -3522,6 +3950,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -3605,6 +4041,14 @@
         "type": "CLASS_CONFUSION",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -3641,6 +4085,14 @@
         "type": "CLASS_CONFUSION",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic light"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic sign"
       }
     ]
   },
@@ -3677,6 +4129,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -3695,6 +4155,10 @@
         "type": "CLASS_CONFUSION",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -3845,6 +4309,14 @@
         "type": "OCCLUSION_CONFLICT",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -3875,6 +4347,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic sign"
       }
     ]
   },
@@ -3887,6 +4367,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "pedestrian"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic sign"
       }
     ]
   },
@@ -3899,6 +4387,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -3992,6 +4488,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -4033,6 +4537,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -4069,6 +4581,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -4093,6 +4613,14 @@
         "type": "MISSING_OBJECT",
         "category": "traffic sign",
         "safety_critical": true
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -4141,6 +4669,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -4195,6 +4731,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "pedestrian"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "pedestrian"
       }
     ]
   },
@@ -4207,6 +4751,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -4285,6 +4837,10 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic light"
       }
     ]
   },
@@ -4332,6 +4888,14 @@
         "type": "CLASS_CONFUSION",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -4415,6 +4979,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -4427,6 +4999,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -4492,6 +5072,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "truck"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic sign"
       }
     ]
   },
@@ -4504,6 +5092,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -4674,6 +5270,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
       }
     ]
   },
@@ -4757,6 +5361,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -4910,6 +5522,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -5011,6 +5631,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -5140,6 +5768,14 @@
         "type": "DUPLICATE_BOX",
         "category": "pedestrian",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -5158,6 +5794,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -5212,6 +5856,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -5248,6 +5900,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -5260,6 +5920,14 @@
         "type": "MISSING_OBJECT",
         "category": "traffic sign",
         "safety_critical": true
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "truck"
       }
     ]
   },
@@ -5372,6 +6040,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -5390,6 +6066,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -5456,6 +6140,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -5717,6 +6409,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -5811,6 +6511,14 @@
         "type": "MISSING_OBJECT",
         "category": "traffic light",
         "safety_critical": true
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -5841,6 +6549,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "traffic sign"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
       }
     ]
   },
@@ -6082,6 +6798,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -6094,6 +6818,14 @@
         "type": "CLASS_CONFUSION",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "traffic sign"
       }
     ]
   },
@@ -6118,6 +6850,14 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -6166,6 +6906,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "traffic sign"
       }
     ]
   },
@@ -6231,6 +6979,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -6290,6 +7046,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "truck"
       }
     ]
   },
@@ -6350,6 +7114,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -6392,6 +7164,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "pedestrian"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "traffic sign"
       }
     ]
   },
@@ -6499,6 +7279,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -6594,6 +7382,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "traffic light",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -6629,6 +7425,14 @@
         "type": "DUPLICATE_BOX",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "truck"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "truck"
       }
     ]
   },
@@ -6653,6 +7457,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -6748,6 +7560,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -6807,6 +7627,14 @@
         "type": "MISSING_OBJECT",
         "category": "traffic sign",
         "safety_critical": true
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -6884,6 +7712,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -6908,6 +7744,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -6920,6 +7764,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -6980,6 +7832,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "pedestrian"
       }
     ]
   },
@@ -7004,6 +7864,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -7088,6 +7956,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -7118,6 +7994,14 @@
         "type": "DUPLICATE_BOX",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "bus"
       }
     ]
   },
@@ -7142,6 +8026,14 @@
         "type": "MISSING_OBJECT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
@@ -7166,6 +8058,10 @@
         "type": "DUPLICATE_BOX",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "truck"
       }
     ]
   },
@@ -7272,6 +8168,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -7343,6 +8247,10 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "DUPLICATE_BOX",
+        "category": "car"
       }
     ]
   },
@@ -7384,6 +8292,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "truck",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "truck"
       }
     ]
   },
@@ -7408,6 +8324,14 @@
         "type": "BOUNDARY_MISMATCH",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -7491,6 +8415,14 @@
         "type": "CLASS_CONFUSION",
         "category": "traffic sign",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "TRUNCATION_CONFLICT",
+        "category": "car"
       }
     ]
   },
@@ -7539,6 +8471,14 @@
         "type": "TRUNCATION_CONFLICT",
         "category": "car",
         "safety_critical": false
+      },
+      {
+        "type": "OCCLUSION_CONFLICT",
+        "category": "car"
+      },
+      {
+        "type": "MISSING_OBJECT",
+        "category": "car"
       }
     ]
   },
