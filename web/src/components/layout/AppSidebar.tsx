@@ -1,6 +1,4 @@
 import {
-  BarChart3,
-  GitCompare,
   Layers,
   Moon,
   PanelLeftClose,
@@ -12,7 +10,7 @@ import {
 } from "lucide-react";
 import type { WorkspaceSummary } from "../../types/qc";
 
-export type AppView = "editor" | "table" | "analytics" | "diff" | "cvat";
+export type AppView = "editor" | "table" | "cvat";
 
 export function AppSidebar({
   activeView,
@@ -45,17 +43,6 @@ export function AppSidebar({
       label: "Queue Data Table",
       icon: Table2,
       badge: summary?.dataset.total_frames,
-    },
-    {
-      id: "analytics",
-      label: "Detector & ROI",
-      icon: BarChart3,
-      badge: detectorCount,
-    },
-    {
-      id: "diff",
-      label: "Pre-Label Diff",
-      icon: GitCompare,
     },
     {
       id: "cvat",

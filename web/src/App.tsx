@@ -5,8 +5,6 @@ import { AppSidebar, type AppView } from "./components/layout/AppSidebar";
 import { TopHeaderBar } from "./components/layout/TopHeaderBar";
 import { FacetedDetectorPopover, ZincButton } from "./components/ui/Primitives";
 import { CvatSyncUploadPage } from "./pages/CvatSyncUploadPage";
-import { DetectorAnalyticsPage } from "./pages/DetectorAnalyticsPage";
-import { PrelabelDiffPage } from "./pages/PrelabelDiffPage";
 import { QueueDataTablePage } from "./pages/QueueDataTablePage";
 import { TriageWorkstationPage } from "./pages/TriageWorkstationPage";
 import type {
@@ -337,32 +335,6 @@ export default function App() {
             <QueueDataTablePage
               framesPage={framesPage}
               onPageChange={setPage}
-              onOpenInEditor={(id) => {
-                setSelectedImageId(id);
-                setActiveView("editor");
-              }}
-            />
-          )}
-
-          {activeView === "analytics" && (
-            <DetectorAnalyticsPage
-              summary={summary}
-              onSelectDetectorFilter={(code) => {
-                setSelectedDetectors([code]);
-                setPage(1);
-                setActiveView("editor");
-              }}
-              onSelectBudgetPct={(pct) => {
-                setSliceMode("top_pct");
-                setBudgetPct(pct);
-                setPage(1);
-              }}
-            />
-          )}
-
-          {activeView === "diff" && (
-            <PrelabelDiffPage
-              datasetId={activeDatasetId}
               onOpenInEditor={(id) => {
                 setSelectedImageId(id);
                 setActiveView("editor");
