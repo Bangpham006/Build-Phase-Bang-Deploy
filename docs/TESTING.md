@@ -56,12 +56,28 @@ Trong lần chạy toàn bộ `41` test trên Windows (`tests/`):
 
 ---
 
-## 3. Kết quả Benchmark Định lượng (Chạy trực tiếp trên bản hiện tại)
+## 3. Nguồn gốc Dữ liệu & Kết quả Benchmark Định lượng
 
-| Bộ dữ liệu Kiểm thử | Số ảnh (Sạch / Lỗi) | Direct Recall | Báo giả ảnh sạch | Recall @ Top 20% | Lift @ 20% | Recall @ Top 30% |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`sample_1k_balanced_cleaned`** | `1.000` (`800` / `200`) | **`97.0%`** (`194/200`) | `39.4%` (`315/800`) | **`81.0%`** | **`4.05x`** | **`92.0%`** |
-| **`sample_task_200_40err`** *(Mặc định)* | `200` (`160` / `40`) | **`95.0%`** (`38/40`) | `39.4%` (`63/160`) | **`82.5%`** | **`4.12x`** | **`95.0%`** |
+### 3.1. Nguồn gốc & Tính độc lập của Bộ dữ liệu Kiểm thử
+- **Nguồn dữ liệu:** Toàn bộ ảnh và nhãn chuẩn trong 2 bộ kiểm thử đều được trích xuất từ **tập Validation/Test của BDD100K (6-class giao thông: `car`, `truck`, `bus`, `pedestrian`, `traffic light`, `traffic sign`)**, sau khi đã được nhóm kiểm duyệt làm sạch nhãn gốc.
+- **Tách biệt hoàn toàn với tập Train (Zero Data Leakage):** Các bộ dữ liệu này **KHÔNG nằm trong tập Train** dùng để huấn luyện 3 mô hình tham chiếu (`YOLO26m-BDD-FT`, `YOLO11m-P2`, `RT-DETR-l`). Khi đánh giá bộ xếp hạng `Meta-Ranker`, hệ thống sử dụng kiểm chứng chéo **5-Fold Out-of-Fold (`fit_predict_oof`)** nên không bao giờ chấm trên dữ liệu đã thấy lúc train.
+- **Cách tạo nhãn lỗi đối chứng:** Giữ nguyên **80% ảnh sạch** và tiêm lỗi có kiểm soát (`seed=42`) vào **20% ảnh còn lại** theo đúng 7 nhóm lỗi thực tế (`CLASS_CONFUSION`, `MISSING_OBJECT`, `GHOST_BOX`, `BOUNDARY_MISMATCH`, `DUPLICATE_BOX`, `OCCLUSION_CONFLICT`, `TRUNCATION_CONFLICT`).
+
+### 3.2. Bảng Toàn bộ Chỉ số Đánh giá (`src/evaluation/metrics.py`)
+
+| Chỉ số đánh giá | `sample_1k_balanced_cleaned` (1.000 ảnh: 800 sạch / 200 lỗi) | `sample_task_200_40err` (200 ảnh: 160 sạch / 40 lỗi) |
+| :--- | :---: | :---: |
+| **Direct Recall** *(Bắt trực tiếp bởi 7 Detectors)* | **`97.0%`** (`194/200`) | **`95.0%`** (`38/40`) |
+| **Báo giả ảnh sạch (Clean FP)** | `39.4%` (`315/800`) | `39.4%` (`63/160`) |
+| **Error Recall @ Top 10%** | `48.5%` | `50.0%` |
+| **Error Recall @ Top 20%** *(Mặc định)* | **`81.0%`** | **`82.5%`** |
+| **Error Recall @ Top 30%** | **`92.0%`** | **`95.0%`** |
+| **Bug Instance Recall @ Top 20%** *(Theo từng lỗi box)* | **`83.98%`** | **`88.79%`** |
+| **Precision @ Top 20%** *(Độ trúng trong Top 20%)* | **`81.0%`** | **`82.5%`** |
+| **Lift @ Top 20%** *(Gấp ngẫu nhiên 20%)* | **`4.05x`** | **`4.12x`** |
+| **Thời gian duyệt (100% thủ công → Top 20%)** | `661.98 phút` → `77.72 phút` | `132.61 phút` → `15.59 phút` |
+| **Review Time Saved @ Top 20%** | **`88.26%`** | **`88.24%`** |
+| **% Ảnh cần duyệt để gom đủ 80% lỗi** | **`19.4%`** *(tiết kiệm `88.6%` thời gian)* | **`18.0%`** *(tiết kiệm `89.26%` thời gian)* |
 
 ### Lệnh tái lập kiểm thử
 ```bash
