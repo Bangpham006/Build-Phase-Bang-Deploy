@@ -19,28 +19,27 @@ def test_webapp_datasets_and_12_detectors_summary() -> None:
 
     ds_resp = client.get("/api/datasets").json()
     ds_ids = {d["dataset_id"] for d in ds_resp["datasets"]}
-    assert "vinh_team_6class_2k" in ds_ids
-    assert "eval_2k_benchmark" in ds_ids
+    assert "sample_task_200_40err" in ds_ids
+    assert "sample_1k_balanced_cleaned" in ds_ids
 
-    client.post("/api/datasets/switch", json={"dataset_id": "vinh_team_6class_2k"})
+    client.post("/api/datasets/switch", json={"dataset_id": "sample_task_200_40err"})
     summary = client.get("/api/workspace/summary?slice_mode=top_pct&budget_pct=20").json()
-    assert summary["dataset"]["total_frames"] == 2000
-    assert set(summary["dataset"]["annotators"]) >= {"bang", "chau", "giang", "thai", "vinh"}
-    assert summary["slice"]["frames_in_slice"] == 400
-    assert len(summary["detector_audit"]) == 12
+    assert summary["dataset"]["total_frames"] == 200
+    assert summary["slice"]["frames_in_slice"] == 40
+    assert len(summary["detector_audit"]) == 7
     audit_codes = {r["code"] for r in summary["detector_audit"]}
     assert audit_codes == {d["code"] for d in ALL_12_DETECTOR_SPECS}
 
     # Verify flexible budget modes
     auto_sum = client.get("/api/workspace/summary?slice_mode=auto_stop&budget_pct=20").json()
-    assert 100 <= auto_sum["slice"]["frames_in_slice"] <= 2000
+    assert 20 <= auto_sum["slice"]["frames_in_slice"] <= 200
     b30_sum = client.get("/api/workspace/summary?slice_mode=top_pct&budget_pct=30").json()
-    assert b30_sum["slice"]["frames_in_slice"] == 600
+    assert b30_sum["slice"]["frames_in_slice"] == 60
 
 
 def test_webapp_live_box_editing_smart_fix_and_exports() -> None:
     client = TestClient(app)
-    client.post("/api/datasets/switch", json={"dataset_id": "vinh_team_6class_2k"})
+    client.post("/api/datasets/switch", json={"dataset_id": "sample_task_200_40err"})
 
     frames = client.get("/api/frames?slice_mode=top_pct&budget_pct=20&page_size=5").json()
     assert len(frames["items"]) > 0
@@ -120,12 +119,12 @@ def test_webapp_upload_real_cvat_xml_and_benchmark_switch() -> None:
         assert up.status_code == 200
         assert up.json()["total_frames"] > 0
 
-    # Switch to Val 2k Benchmark and verify Ground-Truth Recall metrics
-    sw = client.post("/api/datasets/switch", json={"dataset_id": "eval_2k_benchmark"})
+    # Switch to 1k Balanced Benchmark and verify Ground-Truth Recall metrics
+    sw = client.post("/api/datasets/switch", json={"dataset_id": "sample_1k_balanced_cleaned"})
     assert sw.status_code == 200
     bench_sum = client.get("/api/workspace/summary?slice_mode=top_pct&budget_pct=20").json()
     assert bench_sum["dataset"]["has_ground_truth"] is True
-    assert bench_sum["slice"]["ground_truth_metrics"]["recall_pct"] >= 65.0
+    assert bench_sum["slice"]["ground_truth_metrics"]["recall_pct"] >= 75.0
 
-    # Return default active dataset to Vinh's 2,000-frame 6-class team CVAT bundle
-    client.post("/api/datasets/switch", json={"dataset_id": "vinh_team_6class_2k"})
+    # Return default active dataset to 200-frame sample task
+    client.post("/api/datasets/switch", json={"dataset_id": "sample_task_200_40err"})
