@@ -1,3 +1,13 @@
+---
+title: SpotlightQC M13 Workbench
+emoji: 🔍
+colorFrom: indigo
+colorTo: gray
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # SpotlightQC — Dataset QA & Annotation Triage Workbench
 
 Công cụ kiểm định chất lượng nhãn Bounding Box (BDD100K / CVAT / YOLO) tích hợp **7 bộ phát hiện lỗi thực tế**, xếp hạng ưu tiên ảnh có nguy cơ sai nhãn cao lên đầu, và giao diện sửa box trực tiếp tối ưu cho reviewer.

@@ -840,7 +840,12 @@ class SpotlightQCWorkspaceManager:
         return SpotlightQCMetaRanker()
 
     def _register_builtin_datasets(self) -> None:
-        exports_root = PROJECT_ROOT.parent / "Build-Phase" / "exports"
+        local_exports = PROJECT_ROOT / "data" / "exports"
+        exports_root = (
+            local_exports
+            if (local_exports / "sample_task_1000_20err_balanced").exists()
+            else PROJECT_ROOT.parent / "Build-Phase" / "exports"
+        )
 
         # 1. Real 1k Balanced (Cleaned GT + 3-Arch WBF)
         bal_dir = exports_root / "sample_task_1000_20err_balanced"
