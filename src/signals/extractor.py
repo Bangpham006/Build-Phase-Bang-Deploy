@@ -157,4 +157,17 @@ def extract_batch_signals(
         rows.append(row)
 
     feature_df = pd.DataFrame(rows)
+    if config.get("signals", {}).get("sam_refiner", {}).get("enabled", False):
+        try:
+            from src.signals.sam_refiner import refine_batch_geometry_with_sam
+
+            refine_batch_geometry_with_sam(
+                frames,
+                feature_df,
+                reasons_map,
+                config,
+                batch_stats=ctx.get("geometry_stats"),
+            )
+        except ImportError:
+            pass
     return feature_df, reasons_map

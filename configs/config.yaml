@@ -94,6 +94,17 @@ signals:
     min_truncation_area_ratio: 0.00027  # ~250px at 1280x720, scales with image area
     same_class_overlap_groups:
       - [car, truck, bus, train]
+  sam_refiner:
+    enabled: true
+    weights_path: "models/mobile_sam.pt"
+    trunc_candidate_margin_px: 4.0
+    trunc_mask_dist_max_px: 1.0
+    trunc_mask_min_span_ratio: 0.45
+    trunc_mask_min_border_px: 45.0
+    occ_candidate_min_union_cov: 0.45
+    occ_candidate_min_core_cov: 0.38
+    occ_fg_mask_min_box_ratio: 0.35
+    occ_fg_mask_min_core_ratio: 0.28
 
 triage:
   default_review_budget_pct: 20
