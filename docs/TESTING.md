@@ -90,6 +90,16 @@ Nhóm tự fine-tune và hiệu chuẩn mô hình trên tập Train riêng (`1.5
 
 *(Chính vì model đơn lẻ chỉ đạt `66.8%–69.0% mAP50` và chưa thể thay thế hoàn toàn con người, việc kết hợp đa kiến trúc + 7 Detectors + Meta-Ranker mới giúp SpotlightQC nâng `Direct Recall` lên `95.0%–97.0%` và `Recall@20%` lên `81.0%–82.5%`.)*
 
+### 3.4. Kết quả Nổi bật Theo Loại Lỗi (`sample_1k_balanced_cleaned`)
+
+| Mã Detector | Loại lỗi | Recall | Chỉ số Nổi bật Khác |
+| :--- | :--- | :---: | :--- |
+| **`DUPLICATE_BOX`** | Vẽ trùng khung | **`93.7%`** (`89/95`) | Precision **`91.8%`** |
+| **`TRUNCATION_CONFLICT`** | Thiếu cờ `truncated` | **`90.6%`** (`96/106`) | Precision `59.3%` |
+| **`MISSING_OBJECT`** | Bỏ sót vật thể (3-Arch WBF + SAHI) | **`83.3%`** (`70/84`) | — |
+| **`OCCLUSION_CONFLICT`** | Thiếu cờ `occluded` (`Mask Union 200×200`) | **`80.2%`** (`73/91`) | Precision **`67.6%`** |
+| **`BOUNDARY_MISMATCH`** | Khung lệch biên (`Sloppy-Box Recovery`) | **`72.3%`** (`47/65`) | — |
+
 ### Lệnh tái lập kiểm thử
 ```bash
 # 1. Kiểm thử toàn bộ Backend & Webapp E2E
