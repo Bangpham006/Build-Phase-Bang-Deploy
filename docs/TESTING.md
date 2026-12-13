@@ -59,7 +59,7 @@ Trong lần chạy toàn bộ `41` test trên Windows (`tests/`):
 ## 3. Nguồn gốc Dữ liệu & Kết quả Benchmark Định lượng
 
 ### 3.1. Nguồn gốc & Tính độc lập của Bộ dữ liệu Kiểm thử
-- **Nguồn dữ liệu:** Toàn bộ ảnh và nhãn chuẩn trong 2 bộ kiểm thử đều được trích xuất từ **tập Validation/Test của BDD100K (6-class giao thông: `car`, `truck`, `bus`, `pedestrian`, `traffic light`, `traffic sign`)**, sau khi đã được nhóm kiểm duyệt làm sạch nhãn gốc.
+- **Nguồn dữ liệu:** Toàn bộ ảnh và nhãn chuẩn trong 2 bộ kiểm thử (`1.000` Balanced và `200` ảnh) được lấy từ **tập BDD100K nằm hoàn toàn NGOÀI bộ 2.000 ảnh train/review của nhóm** (`6-class`: `car`, `truck`, `bus`, `pedestrian`, `traffic light`, `traffic sign`), sau khi đã rà soát làm sạch nhãn gốc.
 - **Tách biệt hoàn toàn với tập Train (Zero Data Leakage):** Các bộ dữ liệu này **KHÔNG nằm trong tập Train** dùng để huấn luyện 3 mô hình tham chiếu (`YOLO26m-BDD-FT`, `YOLO11m-P2`, `RT-DETR-l`). Khi đánh giá bộ xếp hạng `Meta-Ranker`, hệ thống sử dụng kiểm chứng chéo **5-Fold Out-of-Fold (`fit_predict_oof`)** nên không bao giờ chấm trên dữ liệu đã thấy lúc train.
 - **Cách tạo nhãn lỗi đối chứng:** Giữ nguyên **80% ảnh sạch** và tiêm lỗi có kiểm soát (`seed=42`) vào **20% ảnh còn lại** theo đúng 7 nhóm lỗi thực tế (`CLASS_CONFUSION`, `MISSING_OBJECT`, `GHOST_BOX`, `BOUNDARY_MISMATCH`, `DUPLICATE_BOX`, `OCCLUSION_CONFLICT`, `TRUNCATION_CONFLICT`).
 
@@ -90,15 +90,15 @@ Nhóm tự fine-tune và hiệu chuẩn mô hình trên tập Train riêng (`1.5
 
 *(Chính vì model đơn lẻ chỉ đạt `66.8%–69.0% mAP50` và chưa thể thay thế hoàn toàn con người, việc kết hợp đa kiến trúc + 7 Detectors + Meta-Ranker mới giúp SpotlightQC nâng `Direct Recall` lên `95.0%–97.0%` và `Recall@20%` lên `81.0%–82.5%`.)*
 
-### 3.4. Kết quả Nổi bật Theo Loại Lỗi (`sample_1k_balanced_cleaned`)
+### 3.4. Tỷ lệ Phát hiện Lỗi Theo Từng Nhóm Chính (`sample_1k_balanced_cleaned`)
 
-| Mã Detector | Loại lỗi | Recall | Chỉ số Nổi bật Khác |
-| :--- | :--- | :---: | :--- |
-| **`DUPLICATE_BOX`** | Vẽ trùng khung | **`93.7%`** (`89/95`) | Precision **`91.8%`** |
-| **`TRUNCATION_CONFLICT`** | Thiếu cờ `truncated` | **`90.6%`** (`96/106`) | Precision `59.3%` |
-| **`MISSING_OBJECT`** | Bỏ sót vật thể (3-Arch WBF + SAHI) | **`83.3%`** (`70/84`) | — |
-| **`OCCLUSION_CONFLICT`** | Thiếu cờ `occluded` (`Mask Union 200×200`) | **`80.2%`** (`73/91`) | Precision **`67.6%`** |
-| **`BOUNDARY_MISMATCH`** | Khung lệch biên (`Sloppy-Box Recovery`) | **`72.3%`** (`47/65`) | — |
+| Mã Detector | Nhóm lỗi kiểm định | Cơ chế phát hiện chính | Số ca bắt trúng / Tổng ca | Tỷ lệ phát hiện (Recall) |
+| :--- | :--- | :--- | :---: | :---: |
+| **`DUPLICATE_BOX`** | Vẽ trùng khung | Intra-Frame NMS & IoA | `89 / 95` | **`93.7%`** |
+| **`TRUNCATION_CONFLICT`** | Thiếu cờ `truncated` | Kiểm tra biên khung hình `1280×720` | `96 / 106` | **`90.6%`** |
+| **`MISSING_OBJECT`** | Bỏ sót vật thể | `3-Arch WBF` + `2×2 SAHI` | `70 / 84` | **`83.3%`** |
+| **`OCCLUSION_CONFLICT`** | Thiếu cờ `occluded` | `Mask Union 200×200` | `73 / 91` | **`80.2%`** |
+| **`BOUNDARY_MISMATCH`** | Khung lệch biên | `Hungarian` vòng 2 (*Sloppy-Box*) | `47 / 65` | **`72.3%`** |
 
 ### Lệnh tái lập kiểm thử
 ```bash
