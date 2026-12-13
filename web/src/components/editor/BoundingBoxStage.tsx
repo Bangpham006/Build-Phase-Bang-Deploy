@@ -648,8 +648,19 @@ export function BoundingBoxStage({
               : isSuspect
               ? "rgba(255,69,58,0.20)"
               : "rgba(0,0,0,0.01)";
-            const boxOpacity = isSuspect || isSelected || isHovered ? 1 : 0.42;
-            const tag = `${isSuspect ? "! " : ""}#${ann.ann_id} ${ann.category}${ann.occluded ? " [occ]" : ""}`;
+            const hasAttrFlag = Boolean(ann.occluded || ann.truncated);
+            const boxOpacity = isSuspect || isSelected || isHovered ? 1 : hasAttrFlag ? 0.68 : 0.42;
+            const attrFlags = `${ann.occluded ? " [occ]" : ""}${ann.truncated ? " [trunc]" : ""}`;
+            const tag = `${isSuspect ? "! " : ""}#${ann.ann_id} ${ann.category}${attrFlags}`;
+            const dashPattern = isSuspect
+              ? `${8 * uScale} ${4 * uScale}`
+              : ann.occluded && ann.truncated
+              ? `${5 * uScale} ${3 * uScale} ${2 * uScale} ${3 * uScale}`
+              : ann.occluded
+              ? `${6 * uScale} ${4 * uScale}`
+              : ann.truncated
+              ? `${3 * uScale} ${3 * uScale}`
+              : undefined;
             const tagH = 18 * uScale;
             const tagW = Math.min(260 * uScale, (tag.length * 7.4 + 12) * uScale);
             const tagY = y1 > tagH + 2 ? y1 - tagH : y1;
@@ -676,7 +687,7 @@ export function BoundingBoxStage({
                   fill={fill}
                   stroke={col}
                   strokeWidth={sw}
-                  strokeDasharray={isSuspect ? `${8 * uScale} ${4 * uScale}` : undefined}
+                  strokeDasharray={dashPattern}
                   className={isSuspect ? "suspect-dash" : undefined}
                 />
                 {(isSelected || isSuspect || isHovered || zoom >= 1.6) && (
